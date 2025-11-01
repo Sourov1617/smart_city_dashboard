@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Atlas Setup Guide - Smart City Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .alert {
+            background: #ff4444;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .step {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        .step h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .code-box {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.3s;
+        }
+        .button:hover {
+            transform: translateY(-3px);
+        }
+        .success {
+            background: #00c851;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .warning {
+            background: #ffbb33;
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .tip {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background: #fff59d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚨 MongoDB Setup Required</h1>
+            <p>Follow these simple steps to get your Smart City Dashboard running</p>
+        </div>
+        
+        <div class="content">
+            <div class="alert">
+                ⚠️ Your backend is not connected to MongoDB! Follow the steps below to fix this (takes 5 minutes)
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">1</span> Create FREE MongoDB Atlas Account</h2>
+                <p>MongoDB Atlas is a free cloud database service. No credit card required!</p>
+                <a href="https://www.mongodb.com/cloud/atlas/register" target="_blank" class="button">
+                    🚀 Sign Up for MongoDB Atlas (FREE)
+                </a>
+                <div class="tip">
+                    💡 <strong>Tip:</strong> Sign up with your Google account for fastest setup!
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">2</span> Create a FREE Cluster</h2>
+                <p>After signing in, you'll see the MongoDB Atlas dashboard:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Build a Database"</span> button</li>
+                    <li>Select <span class="highlight">M0 FREE</span> tier (completely free forever!)</li>
+                    <li>Choose cloud provider: <strong>AWS</strong> (or any you prefer)</li>
+                    <li>Select region closest to your location</li>
+                    <li>Click <span class="highlight">"Create"</span></li>
+                </ul>
+                <div class="warning">
+                    ⏳ Wait 3-5 minutes for cluster creation to complete
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">3</span> Create Database User</h2>
+                <p>You'll see "Security Quickstart" screen:</p>
+                <ul>
+                    <li>Choose <span class="highlight">"Username and Password"</span></li>
+                    <li>Enter username: <code>smartcityadmin</code></li>
+                    <li>Enter password: <code>SmartCity2024!</code></li>
+                    <li>Click <span class="highlight">"Create User"</span></li>
+                </ul>
+                <div class="tip">
+                    💡 <strong>Remember these credentials!</strong> You'll need them in Step 6
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">4</span> Whitelist Your IP</h2>
+                <p>Allow your computer to connect:</p>
+                <ul>
+                    <li>Under "Where would you like to connect from?"</li>
+                    <li>Click <span class="highlight">"Add My Current IP Address"</span></li>
+                    <li><strong>OR</strong> for easier development, add: <code>0.0.0.0/0</code> (allows from anywhere)</li>
+                    <li>Click <span class="highlight">"Add Entry"</span></li>
+                    <li>Click <span class="highlight">"Finish and Close"</span></li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">5</span> Get Connection String</h2>
+                <p>Get your database connection URL:</p>
+                <ul>
+                    <li>Click <span class="highlight">"Connect"</span> button on your cluster</li>
+                    <li>Choose <span class="highlight">"Connect your application"</span></li>
+                    <li>Select Driver: <strong>Node.js</strong></li>
+                    <li>Select Version: <strong>4.1 or later</strong></li>
+                    <li>Copy the connection string</li>
+                </ul>
+                <p>It will look like this:</p>
+                <div class="code-box">
+mongodb+srv://smartcityadmin:&lt;password&gt;@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">6</span> Update Your .env File</h2>
+                <p>Open <code>backend\.env</code> file in your project and update the MONGODB_URI:</p>
+                <ol>
+                    <li>Replace <code>&lt;password&gt;</code> with your actual password</li>
+                    <li>Add database name <code>/smart-city-dashboard</code> before the <code>?</code></li>
+                </ol>
+                <p><strong>Example:</strong></p>
+                <div class="code-box">
+MONGODB_URI=mongodb+srv://smartcityadmin:SmartCity2024!@cluster0.abc12.mongodb.net/smart-city-dashboard?retryWrites=true&w=majority
+                </div>
+                <div class="warning">
+                    ⚠️ Make sure there are NO spaces or quotes around the connection string!
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">7</span> Test Connection</h2>
+                <p>Open Command Prompt in your project folder and run:</p>
+                <div class="code-box">
+cd backend<br>
+node test-connection.js
+                </div>
+                <p>You should see:</p>
+                <div class="code-box">
+✅ MongoDB Connected Successfully!<br>
+📍 Host: cluster0-shard-00-01.xxxxx.mongodb.net<br>
+🗄️  Database: smart-city-dashboard
+                </div>
+            </div>
+
+            <div class="step">
+                <h2><span class="step-number">8</span> Seed Database & Start Application</h2>
+                <p>Run these commands:</p>
+                <div class="code-box">
+# Seed the database with sample data<br>
+npm run seed<br>
+<br>
+# Start the backend server<br>
+npm run dev
+                </div>
+                <p>Open <strong>NEW</strong> Command Prompt and run:</p>
+                <div class="code-box">
+cd frontend<br>
+npm run dev
+                </div>
+            </div>
+
+            <div class="success">
+                <h2>🎉 Success!</h2>
+                <p>Open your browser and go to: <strong>http://localhost:3000</strong></p>
+                <p>Login with:</p>
+                <ul>
+                    <li>Email: <code>admin@smartcity.com</code></li>
+                    <li>Password: <code>password123</code></li>
+                </ul>
+            </div>
+
+            <div class="tip" style="margin-top: 30px;">
+                <strong>📞 Need Help?</strong> Check these files in your project:
+                <ul>
+                    <li><code>MONGODB_SETUP.md</code> - Detailed text guide</li>
+                    <li><code>QUICK_FIX.md</code> - Quick troubleshooting</li>
+                    <li><code>README.md</code> - Full project documentation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
